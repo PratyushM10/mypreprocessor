@@ -1,0 +1,14 @@
+#define PI 3.14
+#define MAX 100
+#define SQUARE(x) ((x)*(x))
+#define ADD(x) ((x)+10)
+
+int main()
+{
+    float a = PI;
+    int b = MAX;
+    int c = SQUARE(5);
+    int d = ADD(20);
+
+    printf("%f %d %d %d", a, b, c, d);
+}

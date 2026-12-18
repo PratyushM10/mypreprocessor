@@ -1,0 +1,5 @@
+*.o
+a.out
+myprocessor
+input.i
+output.txt
