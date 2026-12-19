@@ -58,15 +58,7 @@ void add_macro(char *s, int i)
     if (macro_count >= 100)
         return;
 
-    int old = find_macro(m[macro_count].name);
-
-    if (old != -1)
-    {
-        strcpy(m[old].arg, m[macro_count].arg);
-        strcpy(m[old].value, m[macro_count].value);
-        m[old].type = m[macro_count].type;
-        return;
-    }
+    
 
     i = skip_space(s, i);
     i = get_word(s, i, m[macro_count].name);
@@ -76,6 +68,15 @@ void add_macro(char *s, int i)
 
     m[macro_count].type = 0;
     m[macro_count].arg[0] = '\0';
+    int old = find_macro(m[macro_count].name);
+
+    if (old != -1)
+    {
+        strcpy(m[old].arg, m[macro_count].arg);
+        strcpy(m[old].value, m[macro_count].value);
+        m[old].type = m[macro_count].type;
+        return;
+    }
 
     if (s[i] == '(')                       
     {
