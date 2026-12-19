@@ -1,8 +1,10 @@
+
 #include "header.h"
 
 void comment_removal(FILE *fp, FILE *fd)
 {
-    int ch;   
+    int ch;
+    int blank = 0;
 
     while ((ch = fgetc(fp)) != EOF)
     {
@@ -16,9 +18,13 @@ void comment_removal(FILE *fp, FILE *fd)
                     ;
 
                 if (ch == '\n')
-                    fputc('\n', fd);
+                {
+                    if (blank == 0)
+                        fputc('\n', fd);
+                    blank = 1;
+                }
             }
-            else if(ch == '*')
+            else if (ch == '*')
             {
                 while ((ch = fgetc(fp)) != EOF)
                 {
@@ -27,24 +33,31 @@ void comment_removal(FILE *fp, FILE *fd)
                         ch = fgetc(fp);
                         if (ch == '/')
                             break;
-                         if (ch == '\n')
-                            fputc('\n', fd);
                     }
                 }
             }
-
             else
             {
                 fputc('/', fd);
 
                 if (ch != EOF)
                     fputc(ch, fd);
+
+                blank = 0;
             }
+        }
+        else if (ch == '\n')
+        {
+            if (blank == 0)
+                fputc('\n', fd);
+
+            blank = 1;
         }
         else
         {
             fputc(ch, fd);
+            if (ch != ' ' && ch != '\t')
+                blank = 0;
         }
     }
-
 }

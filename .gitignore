@@ -1,5 +1,6 @@
 *.o
 a.out
-myprocessor
+mypreprocessor
+myheader.h
 input.i
 output.txt
