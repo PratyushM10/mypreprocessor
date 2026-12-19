@@ -24,7 +24,8 @@ int main(int argc, char **argv)
     if (fd == NULL)
     {
         printf("Output file cannot be opened\n");
-        return;
+        fclose(fd);
+        return 1;
     }
     FILE *temp1 = tmpfile();
     FILE *temp2 = tmpfile();

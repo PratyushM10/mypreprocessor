@@ -6,5 +6,5 @@ comment_removal.o: comment_removal.c
 	gcc -c comment_removal.c
 file_inclusion.o: file_inclusion.c
 	gcc -c file_inclusion.c
-macro_handler_o: macro_handler.c
+macro_handler.o: macro_handler.c
 	gcc -c macro_handler.c
