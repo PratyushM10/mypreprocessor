@@ -2,10 +2,7 @@
 
 void comment_removal(FILE *fp, FILE *fd)
 {
-    int ch;
-    //FILE *fd = fopen("output.txt", "w");
-
-    
+    int ch;   
 
     while ((ch = fgetc(fp)) != EOF)
     {
@@ -50,5 +47,4 @@ void comment_removal(FILE *fp, FILE *fd)
         }
     }
 
-    //fclose(fd);
 }
